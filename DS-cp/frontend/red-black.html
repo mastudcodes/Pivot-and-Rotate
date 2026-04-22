@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pivot and Rotate | Red-Black Tree</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="bg-grid"></div>
+
+  <header class="site-header">
+    <h1 class="logo">Pivot and Rotate</h1>
+    <nav class="tree-nav">
+      <a href="./index.html">BST</a>
+      <a href="./splay.html">Splay Tree</a>
+      <a class="active" href="./red-black.html">Red-Black Tree</a>
+    </nav>
+  </header>
+
+  <main class="page-main">
+    <section class="content-card">
+      <h2>Red-Black Tree</h2>
+      <p>
+        Red-Black trees are balanced binary search trees that use colors and
+        rotations to keep height nearly balanced after insertions and deletions.
+      </p>
+      <div class="video-section">
+        <h3>Visual Red-Black Tree Walkthrough</h3>
+        <div class="video-wrapper">
+          <iframe
+            src="https://www.youtube.com/embed/TlfQOdeFy0Y?start=118&rel=0"
+            title="Red-Black Tree visual explanation"
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+          ></iframe>
+        </div>
+        <p class="video-link">
+          If the video does not load, open it directly:
+          <a href="https://www.youtube.com/watch?v=TlfQOdeFy0Y&t=118s" target="_blank" rel="noopener noreferrer">Watch Red-Black Tree video</a>
+        </p>
+      </div>
+      <div class="tree-notes">
+        <h3>Red-Black Tree Rules</h3>
+        <ul>
+          <li>Every node is either red or black.</li>
+          <li>The root is always black.</li>
+          <li>No red node can have a red child.</li>
+          <li>Every path from a node to descendant null nodes has the same number of black nodes.</li>
+        </ul>
+
+        <h4>Insertion Steps</h4>
+        <ol>
+          <li>Insert the value as in a normal BST.</li>
+          <li>Color the new node red.</li>
+          <li>If there is a red-red conflict, fix it by recoloring and/or rotations.</li>
+          <li>Repeat fixes upward until all Red-Black properties hold.</li>
+          <li>Ensure the root remains black.</li>
+        </ol>
+      </div>
+
+      <div class="try-section" data-tree-type="red-black">
+        <h3>Try For Yourself</h3>
+        <p class="try-copy">
+          Enter a value to insert, or generate random values. You can add up to 15 values.
+        </p>
+        <div class="try-controls">
+          <input class="try-input" type="number" placeholder="Enter a number" aria-label="Insert value" />
+          <button class="try-btn" type="button" data-action="insert">Insert Value</button>
+          <button class="try-btn" type="button" data-action="random-one">Random Value</button>
+          <button class="try-btn ghost" type="button" data-action="reset">Reset</button>
+        </div>
+        <p class="try-status" aria-live="polite">No values inserted yet.</p>
+        <p class="try-summary">Inserted Values (0/15):</p>
+        <div class="value-list" aria-live="polite"></div>
+      </div>
+
+      <div class="bst-board-shell" data-tree-board="red-black">
+        <div class="bst-board-top">
+          <div>
+            <h3>Red-Black Tree Design Board</h3>
+            <p>Drag the nodes, connect them, and submit when ready.</p>
+          </div>
+          <div class="bst-board-result" aria-live="polite"></div>
+        </div>
+
+        <div class="bst-stage">
+          <div class="bst-tool-panel">
+            <button class="bst-tool-button is-active" type="button" data-bst-tool="connect">
+              <span class="tool-icon-line" aria-hidden="true"></span>
+              Connect
+            </button>
+            <button class="bst-tool-button" type="button" data-bst-tool="erase">Erase Line</button>
+            <button class="bst-tool-button" type="button" data-bst-tool="paint">Paint</button>
+            <button class="bst-tool-button" type="button" data-bst-tool="clear">Clear All</button>
+            <div class="rb-color-controls" aria-label="Red-Black paint controls">
+              <button class="rb-color-btn is-active" type="button" data-rb-color="red">Red</button>
+              <button class="rb-color-btn" type="button" data-rb-color="black">Black</button>
+              <button class="rb-color-btn ghost" type="button" data-rb-action="auto-color">Auto Root Black</button>
+            </div>
+          </div>
+
+          <svg class="bst-line-layer" aria-hidden="true"></svg>
+          <div class="bst-node-layer" aria-label="Red-Black board nodes"></div>
+          <div class="bst-focus-message">Click Connect to draw links, then use Paint mode to color nodes red or black.</div>
+
+          <div class="bst-submit-row">
+            <button class="bst-submit-button" type="button">Submit</button>
+          </div>
+
+          <div class="bst-board-overlay" hidden>
+            <div class="bst-board-overlay-card">
+              <h4 class="bst-overlay-title"></h4>
+              <p class="bst-overlay-copy"></p>
+              <div class="bst-overlay-content"></div>
+              <div class="bst-overlay-actions">
+                <button class="bst-overlay-btn" type="button" data-bst-action="try-again">Try Again</button>
+                <button class="bst-overlay-btn secondary" type="button" data-bst-action="show-answer">Show Answer</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tree-notes deletion-notes">
+        <h4>Deletion Steps</h4>
+        <ol>
+          <li>Find the target node by BST comparisons.</li>
+          <li>Delete it using standard BST deletion cases.</li>
+          <li>Reconnect remaining nodes to maintain valid ordering.</li>
+          <li>Submit your rebuilt tree and verify the result.</li>
+        </ol>
+      </div>
+
+      <div class="bst-board-shell" data-tree-delete-board="red-black">
+        <div class="bst-board-top">
+          <div>
+            <h3>Red-Black Deletion Design Board</h3>
+            <p>Choose a target value, delete it, reconnect the tree, then submit.</p>
+          </div>
+          <div class="bst-board-result" aria-live="polite"></div>
+        </div>
+
+        <div class="bst-delete-controls">
+          <input class="bst-delete-input" type="number" placeholder="Value to delete" aria-label="Value to delete" />
+          <button class="try-btn" type="button" data-delete-action="set-target">Set Target</button>
+          <button class="try-btn" type="button" data-delete-action="random-target">Random Pick</button>
+          <span class="bst-delete-target">Target: None</span>
+        </div>
+
+        <div class="bst-stage">
+          <div class="bst-tool-panel">
+            <button class="bst-tool-button is-active" type="button" data-delete-tool="connect">
+              <span class="tool-icon-line" aria-hidden="true"></span>
+              Connect
+            </button>
+            <button class="bst-tool-button" type="button" data-delete-tool="erase">Erase Line</button>
+            <button class="bst-tool-button" type="button" data-delete-tool="delete-node">Delete Node</button>
+            <button class="bst-tool-button" type="button" data-delete-tool="clear">Clear All</button>
+          </div>
+
+          <svg class="bst-line-layer" aria-hidden="true"></svg>
+          <div class="bst-node-layer" aria-label="Red-Black deletion board nodes"></div>
+          <div class="bst-focus-message">Choose a delete target, then rebuild the tree after deletion.</div>
+
+          <div class="bst-submit-row">
+            <button class="bst-submit-button" type="button">Submit</button>
+          </div>
+
+          <div class="bst-board-overlay" hidden>
+            <div class="bst-board-overlay-card">
+              <h4 class="bst-overlay-title"></h4>
+              <p class="bst-overlay-copy"></p>
+              <div class="bst-overlay-content"></div>
+              <div class="bst-overlay-actions">
+                <button class="bst-overlay-btn" type="button" data-delete-action="try-again">Try Again</button>
+                <button class="bst-overlay-btn secondary" type="button" data-delete-action="show-answer">Show Answer</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Pivot and Rotate</p>
+  </footer>
+  <script src="./tree-playground.js"></script>
+</body>
+</html>

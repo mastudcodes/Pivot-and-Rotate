@@ -1,0 +1,10 @@
+{"sessionId":"3f0adf","runId":"run-1","hypothesisId":"H1","location":"backend/main.cpp:119","message":"server listening","data":{"port":8080},"timestamp":1776681654113}
+{"sessionId":"3f0adf","runId":"run-1","hypothesisId":"H2","location":"backend/main.cpp:146","message":"topics route hit","data":{},"timestamp":1776681668167}
+{"sessionId":"3f0adf","runId":"run-1","hypothesisId":"H2","location":"backend/main.cpp:149","message":"challenge route hit","data":{},"timestamp":1776681668170}
+{"sessionId":"3f0adf","runId":"run-1","hypothesisId":"H2","location":"backend/main.cpp:146","message":"topics route hit","data":{},"timestamp":1776686392790}
+{"sessionId":"3f0adf","runId":"run-1","hypothesisId":"H2","location":"backend/main.cpp:149","message":"challenge route hit","data":{},"timestamp":1776686392792}
+{"sessionId":"3f0adf","runId":"run-1","hypothesisId":"H2","location":"backend/main.cpp:149","message":"challenge route hit","data":{},"timestamp":1776686392792}
+{"sessionId":"3f0adf","runId":"run-1","hypothesisId":"H2","location":"backend/main.cpp:146","message":"topics route hit","data":{},"timestamp":1776686392794}
+{"sessionId":"3f0adf","runId":"run-1","hypothesisId":"H2","location":"backend/main.cpp:149","message":"challenge route hit","data":{},"timestamp":1776686392795}
+{"sessionId":"3f0adf","runId":"run-1","hypothesisId":"H2","location":"backend/main.cpp:146","message":"topics route hit","data":{},"timestamp":1776686392796}
+{"sessionId":"3f0adf","runId":"run-1","hypothesisId":"H2","location":"backend/main.cpp:149","message":"challenge route hit","data":{},"timestamp":1776686392798}

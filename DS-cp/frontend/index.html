@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pivot and Rotate | BST</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="bg-grid"></div>
+
+  <header class="site-header">
+    <h1 class="logo">Pivot and Rotate</h1>
+    <nav class="tree-nav">
+      <a class="active" href="./index.html">BST</a>
+      <a href="./splay.html">Splay Tree</a>
+      <a href="./red-black.html">Red-Black Tree</a>
+    </nav>
+  </header>
+
+  <main class="page-main">
+    <section class="content-card">
+      <h2>Binary Search Tree (BST)</h2>
+      <p>
+        BST stores values so that each left child is smaller than its parent,
+        and each right child is larger. This makes search, insert, and delete
+        operations efficient on average.
+      </p>
+      <div class="video-section">
+        <h3>Visual BST Walkthrough</h3>
+        <div class="video-wrapper">
+          <iframe
+            src="https://www.youtube.com/embed/RC5VdTvAdVI?rel=0"
+            title="BST visual explanation"
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+          ></iframe>
+        </div>
+        <p class="video-link">
+          If the video does not load, open it directly:
+          <a href="https://www.youtube.com/watch?v=RC5VdTvAdVI" target="_blank" rel="noopener noreferrer">Watch BST video</a>
+        </p>
+      </div>
+      <div class="tree-notes">
+        <h3>BST Rules</h3>
+        <ul>
+          <li>Every node can have at most two children: left and right.</li>
+          <li>All values in the left subtree are smaller than the node value.</li>
+          <li>All values in the right subtree are greater than the node value.</li>
+          <li>The same rule applies recursively for every subtree.</li>
+        </ul>
+
+        <h4>Insertion Steps</h4>
+        <ol>
+          <li>Start at the root node.</li>
+          <li>Compare the new value with the current node value.</li>
+          <li>If it is smaller, move to the left child; if greater, move to the right child.</li>
+          <li>Keep repeating comparisons until you reach an empty position.</li>
+          <li>Insert the new value at that empty position as a new node.</li>
+        </ol>
+      </div>
+
+      <div class="try-section" data-tree-type="bst">
+        <h3>Try For Yourself</h3>
+        <p class="try-copy">
+          Enter a value to insert, or generate random values. You can add up to 15 values.
+        </p>
+        <div class="try-controls">
+          <input class="try-input" type="number" placeholder="Enter a number" aria-label="Insert value" />
+          <button class="try-btn" type="button" data-action="insert">Insert Value</button>
+          <button class="try-btn" type="button" data-action="random-one">Random Value</button>
+          <button class="try-btn ghost" type="button" data-action="reset">Reset</button>
+        </div>
+        <p class="try-status" aria-live="polite">No values inserted yet.</p>
+        <p class="try-summary">Inserted Values (0/15):</p>
+        <div class="value-list" aria-live="polite"></div>
+      </div>
+
+      <div class="bst-board-shell" data-tree-board="bst">
+        <div class="bst-board-top">
+          <div>
+            <h3>BST Design Board</h3>
+            <p>Drag the nodes, connect them to form the BST, and submit when ready.</p>
+          </div>
+          <div class="bst-board-result" aria-live="polite"></div>
+        </div>
+
+        <div class="bst-stage">
+          <div class="bst-tool-panel">
+            <button class="bst-tool-button is-active" type="button" data-bst-tool="connect">
+              <span class="tool-icon-line" aria-hidden="true"></span>
+              Connect
+            </button>
+            <button class="bst-tool-button" type="button" data-bst-tool="erase">Erase Line</button>
+            <button class="bst-tool-button" type="button" data-bst-tool="clear">Clear All</button>
+          </div>
+
+          <svg class="bst-line-layer" aria-hidden="true"></svg>
+          <div class="bst-node-layer" aria-label="BST board nodes"></div>
+          <div class="bst-focus-message">Click Connect, then choose two nodes to draw a line.</div>
+
+          <div class="bst-submit-row">
+            <button class="bst-submit-button" type="button">Submit</button>
+          </div>
+
+          <div class="bst-board-overlay" hidden>
+            <div class="bst-board-overlay-card">
+              <h4 class="bst-overlay-title"></h4>
+              <p class="bst-overlay-copy"></p>
+              <div class="bst-overlay-content"></div>
+              <div class="bst-overlay-actions">
+                <button class="bst-overlay-btn" type="button" data-bst-action="try-again">Try Again</button>
+                <button class="bst-overlay-btn secondary" type="button" data-bst-action="show-answer">Show Answer</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tree-notes deletion-notes">
+        <h4>Deletion Steps</h4>
+        <ol>
+          <li>Search for the node to delete using BST left/right comparisons.</li>
+          <li>If it is a leaf node, remove it directly.</li>
+          <li>If it has one child, connect its parent directly to that child.</li>
+          <li>If it has two children, replace it with its inorder successor.</li>
+          <li>Delete the successor from its old position and reconnect links.</li>
+        </ol>
+      </div>
+
+      <div class="bst-board-shell" data-tree-delete-board="bst">
+        <div class="bst-board-top">
+          <div>
+            <h3>BST Deletion Design Board</h3>
+            <p>Use your same inserted values, choose a delete target, then build the resulting BST.</p>
+          </div>
+          <div class="bst-board-result" aria-live="polite"></div>
+        </div>
+
+        <div class="bst-delete-controls">
+          <input class="bst-delete-input" type="number" placeholder="Value to delete" aria-label="Value to delete" />
+          <button class="try-btn" type="button" data-delete-action="set-target">Set Target</button>
+          <button class="try-btn" type="button" data-delete-action="random-target">Random Pick</button>
+          <span class="bst-delete-target">Target: None</span>
+        </div>
+
+        <div class="bst-stage">
+          <div class="bst-tool-panel">
+            <button class="bst-tool-button is-active" type="button" data-delete-tool="connect">
+              <span class="tool-icon-line" aria-hidden="true"></span>
+              Connect
+            </button>
+            <button class="bst-tool-button" type="button" data-delete-tool="erase">Erase Line</button>
+            <button class="bst-tool-button" type="button" data-delete-tool="delete-node">Delete Node</button>
+            <button class="bst-tool-button" type="button" data-delete-tool="clear">Clear All</button>
+          </div>
+
+          <svg class="bst-line-layer" aria-hidden="true"></svg>
+          <div class="bst-node-layer" aria-label="BST deletion board nodes"></div>
+          <div class="bst-focus-message">Choose a target value to delete, then draw the resulting BST.</div>
+
+          <div class="bst-submit-row">
+            <button class="bst-submit-button" type="button">Submit</button>
+          </div>
+
+          <div class="bst-board-overlay" hidden>
+            <div class="bst-board-overlay-card">
+              <h4 class="bst-overlay-title"></h4>
+              <p class="bst-overlay-copy"></p>
+              <div class="bst-overlay-content"></div>
+              <div class="bst-overlay-actions">
+                <button class="bst-overlay-btn" type="button" data-delete-action="try-again">Try Again</button>
+                <button class="bst-overlay-btn secondary" type="button" data-delete-action="show-answer">Show Answer</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Pivot and Rotate</p>
+  </footer>
+  <script src="./tree-playground.js"></script>
+</body>
+</html>
